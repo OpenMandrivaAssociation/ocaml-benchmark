@@ -11,6 +11,7 @@ License:	LGPLv2+ with exceptions
 Group:		Development/Other
 Url:		https://forge.ocamlcore.org/projects/ocaml-benchmark/
 Source0:	https://forge.ocamlcore.org/frs/download.php/533/%{modname}-%{version}.tar.gz
+BuildRequires:	make
 BuildRequires:	ocaml
 BuildRequires:	ocaml-findlib-devel
 
