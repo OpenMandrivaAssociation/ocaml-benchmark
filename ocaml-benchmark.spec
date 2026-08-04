@@ -1,8 +1,10 @@
+%undefine _debugsource_packages
+%define debug_package %{nil}
 %global modname benchmark
 
 Name:		ocaml-%{modname}
 Version:	1.7
-Release:	1
+Release:	2
 Summary:	Benchmarking module for OCaml
 License:	LGPLv3+ with exceptions
 Group:		Development/Other
