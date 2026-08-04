@@ -1,31 +1,21 @@
-%define _enable_debug_packages %{nil}
-%define debug_package %{nil}
+%global modname benchmark
 
-%define modname benchmark
-
-Summary:	OCaml module for benchmarking code
 Name:		ocaml-%{modname}
-Version:	0.9
-Release:	4
-License:	LGPLv2+ with exceptions
+Version:	1.7
+Release:	1
+Summary:	Benchmarking module for OCaml
+License:	LGPLv3+ with exceptions
 Group:		Development/Other
-Url:		https://forge.ocamlcore.org/projects/ocaml-benchmark/
-Source0:	https://forge.ocamlcore.org/frs/download.php/533/%{modname}-%{version}.tar.gz
-BuildRequires:	make
+Url:		https://chris00.github.io/ocaml-benchmark/doc/
+Source0:	https://github.com/Chris00/ocaml-benchmark/archive/v%{version}/%{name}-%{version}.tar.gz
 BuildRequires:	ocaml
-BuildRequires:	ocaml-findlib-devel
+BuildRequires:	ocaml-compiler
+BuildRequires:	ocaml-dune
+BuildSystem:	dune
 
 %description
-OCaml Benchmark is a small module to benchmark running times of code.
-
-%files
-%doc LICENSE
-%{_libdir}/ocaml/%{modname}
-%exclude %{_libdir}/ocaml/%{modname}/*.a
-%exclude %{_libdir}/ocaml/%{modname}/*.cmxa
-%exclude %{_libdir}/ocaml/%{modname}/*.mli
-
-#----------------------------------------------------------------------------
+Benchmark provides functions to measure and compare the run-time of functions.
+It is inspired by the Perl module of the same name.
 
 %package devel
 Summary:	Development files for %{name}
@@ -35,21 +25,11 @@ Requires:	%{name} = %{EVRD}
 The %{name}-devel package contains libraries and signature files for
 developing applications that use %{name}.
 
-%files devel
-%doc LICENSE README
-%{_libdir}/ocaml/%{modname}/*.a
-%{_libdir}/ocaml/%{modname}/*.cmxa
-%{_libdir}/ocaml/%{modname}/*.mli
-
-#----------------------------------------------------------------------------
-
 %prep
-%setup -q -n %{modname}-%{version}
+%autosetup -n %{name}-%{version}
 
-%build
-make all opt
+%files -f .ofiles
+%doc README.md CHANGES.md
+%license LICENSE.md
 
-%install
-mkdir -p %{buildroot}%{_libdir}/ocaml
-make install DESTDIR=%{buildroot}%{_libdir}/ocaml
-
+%files devel -f .ofiles-devel
