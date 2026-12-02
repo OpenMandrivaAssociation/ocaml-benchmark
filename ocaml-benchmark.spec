@@ -4,11 +4,11 @@
 
 Name:		ocaml-%{modname}
 Version:	1.7
-Release:	2
+Release:	3
 Summary:	Benchmarking module for OCaml
 License:	LGPLv3+ with exceptions
 Group:		Development/Other
-Url:		https://chris00.github.io/ocaml-benchmark/doc/
+Url:		https://github.com/Chris00/ocaml-benchmark
 Source0:	https://github.com/Chris00/ocaml-benchmark/archive/v%{version}/%{name}-%{version}.tar.gz
 BuildRequires:	ocaml
 BuildRequires:	ocaml-compiler
